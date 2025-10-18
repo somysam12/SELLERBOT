@@ -1,0 +1,94 @@
+Create a complete Python Telegram bot that functions as an automated sales assistant with the following specifications:
+
+## CORE FUNCTIONALITY:
+1. **Direct Messaging**: Users can message the bot directly without needing to click /start first
+2. **Message Forwarding**: All user messages (text, photos, videos, voice, documents) are automatically forwarded to admin
+3. **Admin Reply System**: Admin can reply directly to users and navigate between multiple users
+4. **Single Chat Focus**: When admin is busy with one user, bot completely ignores other users (NO RESPONSE)
+5. **Admin Navigation**: Admin can switch between users using buttons and manage multiple conversations
+
+## TECHNICAL REQUIREMENTS:
+
+### MESSAGE FLOW:
+- User sends message → Bot forwards to admin → Admin replies → Bot sends to user
+- When admin is chatting with User1: ALL messages from User2, User3 are COMPLETELY IGNORED (no auto-reply, no response)
+- Support all media types: text, images, videos, voice messages, documents
+- Auto user registration on first message
+
+### ADMIN FEATURES - FULLY FUNCTIONAL BUTTONS:
+- **Admin Panel** (`/admin` command) with working inline buttons:
+  - 👥 View All Users List (with user details and action buttons)
+  - ⚡ Add Trigger Messages (auto-replies)
+  - 📋 View/Delete Triggers (with delete buttons)
+  - 💬 Active Chats Management
+  - 📊 View User Chats (select user to view history)
+  - 🗑️ Delete User Chat History (complete deletion from database)
+
+### ENHANCED CHAT MANAGEMENT:
+- **One-on-One Focus**: Admin chats with one user at a time
+- **User Navigation**: Admin can switch between users using navigation buttons
+- **Chat Termination**: End chat with current user and start with another
+- **Complete Chat Deletion**: Delete entire chat history of any user from database (permanent removal)
+- **Ignore Other Users**: When admin is busy, other users get ABSOLUTELY NO RESPONSE (complete silence)
+
+### BUTTON FUNCTIONALITY - ALL MUST WORK:
+- **Reply Button**: Start replying to specific user
+- **End Chat Button**: Terminate current chat and free admin
+- **View Chats Button**: Display complete chat history of user
+- **Delete Chats Button**: Permanently remove all chats of a user from database
+- **Switch User Button**: Navigate to different user conversation
+- **Back Button**: Return to admin panel or previous menu
+- **Delete Trigger Button**: Remove specific trigger keyword
+
+### DATABASE STRUCTURE (SQLite in main.py):
+- Users table (user_id INTEGER PRIMARY KEY, username, first_name, last_name, created_at)
+- Chats table (id, user_id, message_id, admin_message_id, message_type, content, is_from_user, timestamp)
+- Triggers table (id, keyword UNIQUE, response, created_at)
+- Active chats table (user_id PRIMARY KEY, admin_id, started_at)
+
+## BOT BEHAVIOR SPECIFICS:
+
+### USER EXPERIENCE:
+- Message directly without /start command
+- If admin is busy with another user: COMPLETE SILENCE, no response of any kind
+- Only receive responses when admin is actively chatting with them
+- Auto-replies for trigger keywords work regardless of admin status
+
+### ADMIN EXPERIENCE:
+- Chat with one user at a time with full focus
+- Receive notifications when new users message (but don't auto-reply)
+- Navigate between waiting users using button interface
+- Delete entire chat histories permanently
+- Manage auto-reply trigger system
+- View all users and their conversation status
+- Switch between users seamlessly
+
+### CRITICAL FEATURES:
+1. **NO PRODUCTS MANAGEMENT** - Removed completely from previous versions
+2. **SILENT IGNORE** - When admin busy, other users get zero response
+3. **COMPLETE CHAT DELETION** - Remove user chats from database permanently
+4. **WORKING BUTTONS** - All callback queries must function properly
+5. **USER NAVIGATION** - Smooth switching between user conversations
+
+## DEPLOYMENT SPECIFICS:
+- Single `main.py` file containing all code + SQLite database
+- Render.com compatible with webhook setup
+- Environment variables for BOT_TOKEN and ADMIN_IDS
+- Proper error handling and logging throughout
+- Free tier Render.com compatible
+
+## FILE STRUCTURE:
+- `main.py` (complete bot code with integrated database)
+- `requirements.txt` (python-telegram-bot==20.7, python-dotenv)
+- `.env` (BOT_TOKEN, ADMIN_IDS, RENDER)
+- `render.yaml` (deployment configuration)
+
+## IMPLEMENTATION NOTES:
+- Use python-telegram-bot v20.7 with proper context handling
+- SQLite database with proper table relationships
+- Efficient message forwarding for all media types
+- Robust callback query handling for all buttons
+- Proper admin authentication
+- Webhook setup for Render.com deployment
+
+The bot must be production-ready with all buttons fully functional, efficient user management, proper admin controls for focused customer service, and complete silence for other users when admin is busy.
